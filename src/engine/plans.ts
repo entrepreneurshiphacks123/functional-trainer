@@ -31,7 +31,15 @@ export type StaticPlan = {
 
   // Which day to skip when a joint is flagged red in the soreness check (defaults: shoulder C, knee B)
   sorenessDays?: { shoulder: string; knee: string };
+
+  // Offer Short / Standard / Full instead of Base / High Performance
+  hasLengths?: boolean;
+
+  // A day that can be skipped, or swapped for insteadItems (the "walk" length)
+  optionalDay?: { key: string; insteadItems: WorkoutItem[] };
 };
+
+export type SessionLength = "short" | "standard" | "full" | "walk";
 
 export type WorkoutPlan = GeneratedPlan | StaticPlan;
 
@@ -171,20 +179,40 @@ export function sorenessDays(plan: WorkoutPlan): { shoulder: string; knee: strin
   return (plan.kind === "static" && plan.sorenessDays) || { shoulder: "C", knee: "B" };
 }
 
+// "3 days a week" trains the plan's first three days; otherwise use all of them
+export function dayKeysFor(plan: WorkoutPlan, trainingDaysPerWeek: 3 | 4): string[] {
+  const keys = Array.isArray(plan.dayKeys) && plan.dayKeys.length ? plan.dayKeys : ["A", "B", "C", "D"];
+  return trainingDaysPerWeek === 3 ? keys.slice(0, 3) : keys;
+}
+
+function itemsForLength(items: WorkoutItem[], length: SessionLength): WorkoutItem[] {
+  if (length === "short") {
+    return items.filter((i) => i.slot === "prep" || i.fcBlock === 1 || i.slot === "cardio");
+  }
+  if (length === "standard") return items.filter((i) => !i.optional);
+  return items;
+}
+
 export function getWorkoutForPlan(args: {
   plan: WorkoutPlan;
   dayKey: string;
   mode: Mode;
   soreness?: SorenessMap;
   lastDay?: string;
+  length?: SessionLength;
 }): { day: string; items: any[] } {
-  const { plan, dayKey, mode, soreness, lastDay } = args;
+  const { plan, dayKey, mode, soreness, lastDay, length } = args;
 
   if (plan.kind === "static") {
     const fallbackKey = plan.dayKeys?.[0] ?? Object.keys(plan.days)[0] ?? dayKey;
     const d = plan.days[dayKey] ?? plan.days[fallbackKey];
 
+    if (length === "walk" && plan.optionalDay?.key === dayKey) {
+      return { day: dayKey, items: plan.optionalDay.insteadItems };
+    }
+
     let items = [...d.items];
+    if (plan.hasLengths && length) items = itemsForLength(items, length);
 
     if (mode === "base") {
       // Base mode: remove hpOnly items, keep individuals
