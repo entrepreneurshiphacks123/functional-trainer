@@ -115,12 +115,12 @@ export default function Settings({
                     fontSize: 16,
                   }}
                 >
-                  {d} days
+                  {d === 3 ? "3 days" : "All days"}
                 </button>
               ))}
             </div>
             <div style={{ fontSize: 12, opacity: 0.6 }}>
-              3 days = A→B→C (drops conditioning day). 4 days = full A→B→C→D rotation.
+              3 days = the first 3 days of your plan. All days = every day in the plan.
             </div>
           </div>
         </Card>

@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import ModeSelect from "./components/ModeSelect";
+import LengthSelect from "./components/LengthSelect";
 import WorkoutPlayer from "./components/WorkoutPlayer";
 import SorenessCheck from "./components/SorenessCheck";
 import CalendarView from "./components/CalendarView";
 import PlanControls from "./components/PlanControls";
 import Settings from "./components/Settings";
 import { loadState, saveState, Mode, Soreness, AppState } from "./engine/storage";
-import { findPlan, getWorkoutForPlan, getDayTitleForPlan, sorenessDays } from "./engine/plans";
+import { dayKeysFor, findPlan, getWorkoutForPlan, getDayTitleForPlan, sorenessDays, SessionLength } from "./engine/plans";
 import { MovementPattern } from "../types/MovementPattern";
 import { applyTheme, loadTheme, saveTheme, Theme } from "./ui/theme";
 import { BottomNav } from "./ui/Primitives";
@@ -28,6 +29,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<Tab>("workout");
   const [step, setStep] = useState<Step>("mode");
   const [mode, setMode] = useState<Mode | null>(null);
+  const [length, setLength] = useState<SessionLength | undefined>(undefined);
 
   const [lastDay, setLastDay] = useState(persisted.lastDay);
   const [soreness, setSoreness] = useState(persisted.soreness);
@@ -58,8 +60,7 @@ export default function App() {
   }, [wristNotifications]);
 
   const plan = useMemo(() => findPlan(activePlanId), [activePlanId]);
-  const allDayKeys = Array.isArray(plan.dayKeys) && plan.dayKeys.length ? plan.dayKeys : ["A", "B", "C", "D"];
-  const dayKeys = trainingDaysPerWeek === 3 ? allDayKeys.filter((k) => k !== "D") : allDayKeys;
+  const dayKeys = dayKeysFor(plan, trainingDaysPerWeek);
 
   const computedPlannedDay = dayOverride ?? nextDayKey(dayKeys, lastDay);
 
@@ -73,8 +74,8 @@ export default function App() {
 
   const workout = useMemo(() => {
     if (!mode) return null;
-    return getWorkoutForPlan({ plan, dayKey: plannedDay, lastDay, mode, soreness });
-  }, [lastDay, mode, soreness, plan, plannedDay]);
+    return getWorkoutForPlan({ plan, dayKey: plannedDay, lastDay, mode, soreness, length });
+  }, [lastDay, mode, soreness, plan, plannedDay, length]);
 
   const dayLabel = workout
     ? getDayTitleForPlan(plan, workout.day)
@@ -105,8 +106,9 @@ export default function App() {
     saveState({ ...prev, ...patch });
   };
 
-  const start = (m: Mode) => {
+  const start = (m: Mode, l?: SessionLength) => {
     setMode(m);
+    setLength(l);
     setStep("workout");
   };
 
@@ -125,7 +127,7 @@ export default function App() {
           planId: plan.id,
           day: workout.day,
           mode,
-          title: dayLabel,
+          title: length && length !== "standard" ? `${dayLabel} (${length})` : dayLabel,
           items: workout.items,
         }
         : null;
@@ -190,7 +192,19 @@ export default function App() {
           <>
             {step === "mode" && (
               <div style={{ display: "grid", gap: 12 }}>
-                <ModeSelect onSelect={start} equipment={plannedDayEquipment} />
+                {plan.kind === "static" && plan.hasLengths ? (
+                  <LengthSelect
+                    dayTitle={`Day ${plannedDay}: ${getDayTitleForPlan(plan, plannedDay)}`}
+                    optionalDay={plan.optionalDay?.key === plannedDay}
+                    onSelect={(l) => start("base", l)}
+                    onSkipDay={() => {
+                      setDayOverride(dayKeys[0]);
+                      persist({ dayOverride: dayKeys[0] });
+                    }}
+                  />
+                ) : (
+                  <ModeSelect onSelect={start} equipment={plannedDayEquipment} />
+                )}
                 <PlanControls
                   activePlanId={plan.id}
                   onPlanChange={(id) => {

@@ -18,6 +18,7 @@ const slotLabel: Record<WorkoutItem["slot"], string> = {
   cooldown: "Cooldown",
   strength: "Strength",
   athletic: "Athletic",
+  cardio: "Treadmill",
   finish: "Finish",
 };
 
@@ -597,6 +598,11 @@ export default function WorkoutPlayer({
                           return null;
                         })()}
                       </div>
+                      {item.slot === "cardio" && item.description && (
+                        <div style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.6, marginTop: 12, whiteSpace: "pre-line" }}>
+                          {item.description}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -881,7 +887,7 @@ function ExerciseDetails({
           <div style={{ display: "grid", gap: 4 }}>
             <div style={{ fontSize: 13, fontWeight: 900, opacity: 0.6, textTransform: "uppercase" }}>How To</div>
             <div style={{ fontSize: 15, lineHeight: 1.6, fontWeight: 600, whiteSpace: "pre-wrap" }}>
-              {item.howTo}
+              {item.howTo.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}
             </div>
             {item.howToImage && (
               <img src={item.howToImage} alt="Exercise demo" style={{ width: "100%", marginTop: 8 }} />

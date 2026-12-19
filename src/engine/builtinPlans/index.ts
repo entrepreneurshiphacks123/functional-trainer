@@ -1,3 +1,4 @@
+import { frenchContrast5Day } from "./frenchContrast5Day";
 import { frenchContrastV3 } from "./frenchContrastV3";
 import { frenchContrastTennisV2 } from "./frenchContrastTennisV2";
 import { frenchContrastTennis } from "./frenchContrastTennis";
@@ -12,7 +13,8 @@ import { momStrength } from "./momStrength";
 // NOTE: This is intentionally a plain object array (no type import)
 // to avoid circular imports with ../plans.ts.
 export const BUILTIN_PLANS = [
-  frenchContrastV3,        // V3 — 3-day, 5 contrasts, listed first
+  frenchContrast5Day,      // 5-day, 3 contrasts + treadmill, listed first
+  frenchContrastV3,        // V3 — 3-day, 5 contrasts
   frenchContrastTennisV2,  // V2 — Phase 2, 4-day
   frenchContrastTennis,    // V1 — kept for reference/fallback
   functionalFitness45,
