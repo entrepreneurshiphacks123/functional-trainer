@@ -6,6 +6,7 @@ import { WorkoutItem, WorkoutData } from "../../types/WorkoutItem";
 import { startSession, setIndex, endSession, getIndex, onIndexChanged, startHeartRate, stopHeartRate, onHeartRate, isNative } from "../native/bridge";
 import type { HeartRateStatus } from "../native/bridge";
 import { sessionStartPayload, sessionTransition } from "../native/liveSnapshot";
+import StickFigure from "./StickFigure";
 
 const slotLabel: Record<WorkoutItem["slot"], string> = {
   prep: "Warm-up",
@@ -720,7 +721,7 @@ export default function WorkoutPlayer({
                 return (
                   <button
                     key={k}
-                    onClick={() => { onPlannedDayChange(k); setShowOptions(false); }}
+                    onClick={() => { if (!active) setScreenIdx(0); onPlannedDayChange(k); setShowOptions(false); }}
                     style={{
                       padding: "12px",
                       background: active ? "var(--accent)" : "var(--bg)",
@@ -886,6 +887,7 @@ function ExerciseDetails({
         {item.howTo && (
           <div style={{ display: "grid", gap: 4 }}>
             <div style={{ fontSize: 13, fontWeight: 900, opacity: 0.6, textTransform: "uppercase" }}>How To</div>
+            <StickFigure key={item.id} id={item.id} />
             <div style={{ fontSize: 15, lineHeight: 1.6, fontWeight: 600, whiteSpace: "pre-wrap" }}>
               {item.howTo.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}
             </div>

@@ -16,8 +16,8 @@ for (const k of ["1", "2", "3", "4", "5"]) {
   const items = day(k);
   const n = (slot: string) => items.filter((i) => i.slot === slot).length;
 
-  test(`day ${k}: 4 warm-up, 4 core, 3 blocks of 4, finisher, 1 treadmill`, () => {
-    expect([n("prep"), n("core_activation"), n("fc_block"), n("cardio")]).toEqual([4, 4, 12, 1]);
+  test(`day ${k}: 4 or 5 warm-up, 4 core, 3 blocks of 4, finisher, 1 treadmill`, () => {
+    expect([n("prep"), n("core_activation"), n("fc_block"), n("cardio")]).toEqual(["1", "4", "5"].includes(k) ? [5, 4, 12, 1] : [4, 4, 12, 1]);
     expect(n("athletic")).toBe(k === "4" ? 3 : 2);
     expect(slots(items).slice(0, 5)).toEqual(["prep", "core_activation", "fc_block", "athletic", "cardio"]);
     for (const b of [1, 2, 3]) {
@@ -70,6 +70,16 @@ test("Steven's requests: day 1 and 4 warm-ups, no explosive cable rows, both fin
   expect(all.some((i) => /cable row.*explosive/i.test(i.name))).toBe(false);
   expect(all.some((i) => i.slot === "athletic" && /offset deadlift/i.test(i.name))).toBe(true);
   expect(all.some((i) => i.slot === "athletic" && /back extension/i.test(i.name))).toBe(true);
+});
+
+test("Y-T-W raises stay in the day 2 and day 4 warm-ups", () => {
+  for (const k of ["2", "4"]) expect(day(k).some((i) => i.slot === "prep" && /Y-T-W/.test(i.name))).toBe(true);
+});
+
+test("windmill press one day, plain windmill the others", () => {
+  const windmills = (k: string) => day(k).filter((i) => /windmill/i.test(i.name)).map((i) => i.name);
+  expect(windmills("2")).toEqual(["Half-kneeling windmill press"]);
+  for (const k of ["3", "5"]) expect(windmills(k)).toEqual(["Half-kneeling KB windmill"]);
 });
 
 test("skipping day 5's lifting leaves one 30 minute walk", () => {

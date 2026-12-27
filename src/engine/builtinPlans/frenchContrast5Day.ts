@@ -5,10 +5,11 @@ import { frenchContrastV3 } from "./frenchContrastV3";
 // ═══════════════════════════════════════════════════════════════
 // FRENCH CONTRAST 5-DAY
 // Days 1, 3, 5 jump. Days 2, 4 are upper body with no ground jumps.
-// Each day = 4 warm-up, 4 core (max ONE mat move), 3 contrast blocks (block 3
+// Each day = 4 warm-up (5 on Days 1, 4, 5), 4 core (max ONE mat move), 3 contrast blocks (block 3
 // optional), standing finisher (2 sets each), treadmill, cooldown on 2 and 4.
 // Single-leg work sits in block 2 on Days 1 and 3, because Day 5 may get skipped.
 // Session lengths (Short / Standard / Full) are filtered in plans.ts.
+// Items with ig_ ids come from saved Instagram videos (bent-knee calf hold is the exception).
 // V3 exercises are reused by id, so saved loads carry over between the two plans.
 // ═══════════════════════════════════════════════════════════════
 
@@ -65,6 +66,39 @@ const miniBandSideSteps: WorkoutItem = {
     "**Setup:** Mini band just above the knees or around the ankles. Quarter squat, feet hip-width.\n\n**Move:**\n1. Step sideways with the lead foot.\n2. Follow slowly with the back foot. Keep tension on the band the whole time.\n3. Do 10 steps one way, then 10 back.\n\n**Feel:** The sides of the glutes. Stay low and keep the toes forward.",
 };
 
+const wallSitHold: WorkoutItem = {
+  id: "ig_wall_sit",
+  slot: "prep",
+  name: "Single-leg wall sit hold",
+  dose: "20-30s/side",
+  equipment: "Wall",
+  description: "Knee tendon health",
+  howTo:
+    "**Setup:** Back flat on a wall, feet hip-width and about a foot and a half out.\n\n**Move:**\n1. Slide down to a half-sit, thighs a little above parallel.\n2. Lift one foot off the floor.\n3. Hold 20-30 seconds and breathe.\n4. Put the foot down, push up with both legs, then switch.\n\n**Feel:** The front of the working thigh burns. Keep the knee over the foot. Slide higher if the knee hurts.",
+};
+
+const bandPulses: WorkoutItem = {
+  id: "ig_9090_pulse",
+  slot: "prep",
+  name: "Half-kneeling 90/90 band pulses",
+  dose: "15s/side",
+  equipment: "Light band",
+  description: "Shoulder at the serve position",
+  howTo:
+    "**Setup:** Anchor a light band at hand height, in front of you. Kneel on the knee under your working arm. Raise the elbow out to the side at shoulder height, bent 90°, hand up.\n\n**Move:**\n1. Let the band pull the hand forward a few inches.\n2. Snap it back and stop it.\n3. Keep going with small, fast pulses for 15 seconds.\n4. Switch sides.\n\n**Feel:** The back of the shoulder. The elbow stays at shoulder height. Skip these if the shoulder pinches.",
+};
+
+const calfHold: WorkoutItem = {
+  id: "ig_calf_hold",
+  slot: "prep",
+  name: "Bent-knee calf hold, both feet",
+  dose: "2x30s",
+  equipment: "Wall",
+  description: "Achilles and lower calf",
+  howTo:
+    "**Setup:** Fingertips on a wall, feet hip-width, both knees bent.\n\n**Move:**\n1. Lift both heels and keep the knees bent.\n2. Hold 30 seconds with your weight even across both feet.\n3. Lower the heels slowly.\n4. Rest a few breaths, then do it again.\n\n**Feel:** Low in the calf, close to the heel. Lift the heels less if the big toe complains, and stop if it hurts.",
+};
+
 // ── Core ──
 const hangingKneeRaise: WorkoutItem = {
   id: "fc5_c_kneeraise",
@@ -101,16 +135,40 @@ const suitcaseMarch: WorkoutItem = {
     "**Setup:** Hold a heavy KB or DB in one hand at your side. Stand near a rack in case you need a fingertip.\n\n**Move:**\n1. Stand tall with level shoulders.\n2. Lift one knee to hip height and pause 1 second.\n3. Put it down quietly and lift the other.\n4. Finish all steps, then switch hands.\n\n**Feel:** The obliques opposite the weight. Don't lean or rush the pause.",
 };
 
-const splitStancePallof: WorkoutItem = {
-  id: "fc5_c_splitpallof",
+const windmillPress: WorkoutItem = {
+  id: "ig_windmill_press",
   slot: "core_activation",
-  name: "Split-stance Pallof press",
-  dose: "8/side",
-  equipment: "Band or cable",
-  description: "Anti-rotation",
+  name: "Half-kneeling windmill press",
+  dose: "5/side",
+  equipment: "KB",
+  description: "Shoulder + trunk",
+  suggestedLoad: "18-26 lb KB",
+  howTo:
+    "**Setup:** Kneel on one knee with the other foot out to the side. Hold the KB at the shoulder on the side of the front foot.\n\n**Move:**\n1. Push the hips toward the bell side and start to press.\n2. Slide the free hand down to the floor as the arm locks out.\n3. Come back up tall with the bell still overhead.\n4. Lower the bell to the shoulder.\n\n**Feel:** The shoulder holds steady while the trunk and hips bend. Eyes on the bell. Go lighter if the arm drifts off vertical.",
+};
+
+const lungePallof: WorkoutItem = {
+  id: "ig_iso_pallof",
+  slot: "core_activation",
+  name: "Low lunge cable pull + Pallof press",
+  dose: "6/side",
+  equipment: "Cable or band",
+  description: "Hips still, chest turns",
   suggestedLoad: "15 lb",
   howTo:
-    "**Setup:** Band or cable at chest height, anchored to your side. Take a short lunge stance with the inside leg back.\n\n**Move:**\n1. Hold the handle at your chest and sink a few inches.\n2. Press straight out and hold 2 seconds.\n3. Bring it back slowly. Finish the side, then turn around.\n\n**Feel:** The trunk and front hip resist the pull. Nothing should twist.",
+    "**Setup:** Set the cable at chest height, at your side. Sink into a low lunge with the leg nearest the cable behind you. Hold the handle in both hands.\n\n**Move:**\n1. Turn the chest and reach toward the cable.\n2. Turn back to the front and pull the handle to your chest.\n3. Press straight out and hold 1 second.\n4. Bring it back to the chest. Stay low the whole set, then turn around.\n\n**Feel:** The front leg burns and the trunk turns on top of still hips. Come up a little if the front knee hurts.",
+};
+
+const lungeBallTurn: WorkoutItem = {
+  id: "ig_lunge_turn",
+  slot: "core_activation",
+  name: "Split-stance lunge + ball turn",
+  dose: "6/side",
+  equipment: "Med ball",
+  description: "Turning into the front hip",
+  suggestedLoad: "10 lb",
+  howTo:
+    "**Setup:** Split stance, back heel up, ball at your chest.\n\n**Move:**\n1. Sink straight down onto the front leg.\n2. Turn the chest and the ball toward the front hip.\n3. Turn back to the middle.\n4. Stand up. Finish the side, then switch.\n\n**Feel:** The glute of the front leg. The front knee stays over the foot and the turn comes from the chest, not the arms.",
 };
 
 // ── Contrast moves ──
@@ -206,6 +264,64 @@ const cableLift: WorkoutItem = {
     "**Setup:** Set the cable at the bottom. Stand side-on with both hands on the handle.\n\n**Move:**\n1. Squat slightly toward the stack.\n2. Push through the inside leg and turn the hips away.\n3. Bring the handle up across your body to above the far shoulder.\n4. Lower for 2-3 seconds.\n\n**Feel:** Legs and hips lift it, the trunk passes it on. Smooth and strong, not fast.",
 };
 
+const stepSwing: WorkoutItem = {
+  id: "ig_step_swing",
+  slot: "fc_block",
+  name: "Stepping KB swing",
+  dose: "5/side",
+  equipment: "KB",
+  description: "Loaded speed",
+  suggestedLoad: "25-35 lb KB",
+  howTo:
+    "**Setup:** Hold one KB in both hands. Stand side-on to where you want to swing, with clear space in front.\n\n**Move:**\n1. Turn away and let the bell swing back past the hip.\n2. Step out with the lead foot. The hips start to turn while the chest stays back.\n3. Snap the hips through, then the chest. The bell floats up to about chest height.\n4. Let it swing back as you step in. Finish the side, then switch.\n\n**Feel:** Step, hips, chest, in that order, like a forehand. The arms only guide the bell. Go lighter if the low back takes over.",
+};
+
+const pullPress: WorkoutItem = {
+  id: "ig_pull_press",
+  slot: "fc_block",
+  name: "Rotational band pull to press",
+  dose: "6/side",
+  equipment: "Band or cable",
+  description: "Fast",
+  howTo:
+    "**Setup:** Anchor a band at chest height. Face it in a wide stance, arms long, hands together on the band.\n\n**Move:**\n1. Pull the band to your chest and pivot the feet.\n2. Keep turning until you face away from the anchor.\n3. Punch both hands straight out.\n4. Return under control and reset every rep.\n\n**Feel:** One motion from the floor up, like a groundstroke. The hips turn first and the hands go last.",
+};
+
+const curtsyLunge: WorkoutItem = {
+  id: "ig_curtsy",
+  slot: "fc_block",
+  name: "Landmine curtsy lunge",
+  dose: "5/side",
+  equipment: "Landmine",
+  description: "Heavy",
+  suggestedLoad: "25 lb added to start",
+  howTo:
+    "**Setup:** Face the landmine anchor. Hold the end of the bar at your chest with both hands, in the press position. You can also hold it in the crooks of your elbows, usually with more weight.\n\n**Move:**\n1. Step one leg behind and across the other.\n2. Sink until the back knee is near the floor.\n3. Drive through the front heel to stand.\n4. Finish the side, then switch.\n\n**Feel:** The outside of the front hip. Keep the bar close, the ribs down and the front knee over the foot.",
+};
+
+const backThrow: WorkoutItem = {
+  id: "ig_back_throw",
+  slot: "fc_block",
+  name: "Half-kneeling backward med-ball throw",
+  dose: "4/side",
+  equipment: "Med ball",
+  description: "Plyo",
+  suggestedLoad: "8-10 lb",
+  howTo:
+    "**Setup:** Half-kneel beside a solid wall with the foot nearest the wall in front. Hold the ball low, on the side away from the wall.\n\n**Move:**\n1. Squeeze the back glute.\n2. Extend and turn toward the wall as fast as you can.\n3. Let the ball go up and back into the wall, over the shoulder.\n4. Catch the rebound or pick it up, then reset.\n\n**Feel:** The hip and trunk throw it, the arms follow. Every throw is a max effort.",
+};
+
+const turnBoxJump: WorkoutItem = {
+  id: "ig_turn_box_jump",
+  slot: "fc_block",
+  name: "Quarter-turn box jump → stick",
+  dose: "2/direction",
+  equipment: "12-18\" box",
+  description: "Plyo",
+  howTo:
+    "**Setup:** Stand side-on to a low box, about a foot away. Start with 12 inches.\n\n**Move:**\n1. Dip and swing the arms back.\n2. Jump and turn a quarter in the air.\n3. Land soft on both feet, facing the box, and stick it for 2 seconds.\n4. Step down. Don't jump down. Do both directions.\n\n**Feel:** Quiet landing, knees over the toes. Go up in height only when every landing is still.",
+};
+
 // ── Treadmill (description shows on the workout screen) ──
 const inclineWalk: WorkoutItem = {
   id: "fc5_t_walk",
@@ -270,13 +386,14 @@ export const frenchContrast5Day: StaticPlan = {
         v3("v3a_w2"),
         goodMornings,
         miniBandSideLunge,
+        wallSitHold,
         v3("v3a_ca4"),
         v3("v3a_ca2"),
         hangingKneeRaise,
         v3("v3a_ca7"),
         ...block(1, [v3("v3a_fc1_1"), v3("v3a_fc1_2"), v3("v3a_fc1_3"), v3("v3a_fc1_4")]),
         ...block(2, [v3("v3a_fc5_1"), v3("v3a_fc5_2"), v3("v3a_fc5_3"), v3("v3a_fc5_4")]),
-        ...block(3, [v3("v3a_fc2_1"), v3("v3a_fc2_2"), v3("v3a_fc2_3"), v3("v3a_fc2_4")], true),
+        ...block(3, [v3("v3a_fc2_1"), v3("v3a_fc2_2"), stepSwing, v3("v3a_fc2_4")], true),
         v3("v3a_ath1b", { dose: "2x6/side" }),
         v3("v3a_ath1", { dose: "2x6/side" }),
         inclineWalk,
@@ -290,11 +407,11 @@ export const frenchContrast5Day: StaticPlan = {
         v3("v3b_w7"),
         v3("v3b_w6"),
         v3("v3b_ca1"),
-        v3("v3a_ca5"),
+        windmillPress,
         v3("v3b_ca2"),
         overheadCarry,
         ...block(1, [v3("v3b_fc1_1"), v3("v3b_fc1_2"), v3("v3b_fc1_3"), v3("v3b_fc1_4")]),
-        ...block(2, [v3("v3b_fc2_1"), v3("v3b_fc2_2"), v3("v3b_fc2_3"), bandChop]),
+        ...block(2, [v3("v3b_fc2_1"), v3("v3b_fc2_2"), v3("v3b_fc2_3"), pullPress]),
         ...block(3, [v3("v3b_fc4_1"), v3("v3b_fc4_2"), bandRow, v3("v3b_fc4_4")], true),
         v3("v3b_ath1", { dose: "2x3/side" }),
         v3("v3b_ath_rot"),
@@ -315,7 +432,7 @@ export const frenchContrast5Day: StaticPlan = {
         v3("v3a_ca7"),
         ...block(1, [v3("v3c_fc1_1"), v3("v3c_fc1_2"), v3("v3a_fc2_3"), v3("v3c_fc1_4")]),
         ...block(2, [v3("v3c_fc4_1"), v3("v3c_fc4_2"), v3("v3c_fc4_3"), v3("v3c_fc4_4")]),
-        ...block(3, [v3("v3c_fc2_1"), v3("v3c_fc2_2"), v3("v3c_fc2_3"), v3("v3c_fc2_4")], true),
+        ...block(3, [curtsyLunge, v3("v3c_fc2_2"), v3("v3c_fc2_3"), v3("v3c_fc2_4")], true),
         v3("v3c_ath1b", { dose: "2x5/side" }),
         v3("v3c_ath5"),
         inclineWalk,
@@ -328,13 +445,14 @@ export const frenchContrast5Day: StaticPlan = {
         v3("v3b_w2"),
         v3("v3b_w7"),
         v3("v3b_w4"),
+        bandPulses,
         v3("v3a_ca6"),
-        v3("v3a_ca2"),
+        lungePallof,
         hangingKneeRaise,
         suitcaseMarch,
         ...block(1, [v3("v3a_fc4_1"), v3("v3a_fc4_2"), deadStopRow, v3("v3a_fc4_4")]),
         ...block(2, [landminePress, chestPass, landminePushPress, overheadBandPull]),
-        ...block(3, [cableLift, v3("v3c_fc5_3"), bandChop, v3("v3b_fc1_4")], true),
+        ...block(3, [cableLift, backThrow, bandChop, v3("v3b_fc1_4")], true),
         v3("v3b_ath1b", { dose: "2x6/side" }),
         v3("v3b_ath2", { dose: "2x10" }),
         v3("v3a_ath_calf", { dose: "2x12" }),
@@ -349,11 +467,12 @@ export const frenchContrast5Day: StaticPlan = {
         v3("v3a_w2"),
         v3("v3a_w3"),
         miniBandSideSteps,
+        calfHold,
         v3("v3b_ca1"),
-        splitStancePallof,
+        lungeBallTurn,
         v3("v3a_ca5"),
         v3("v3a_ca7"),
-        ...block(1, [v3("v3b_fc5_1"), v3("v3b_fc5_2"), v3("v3b_fc5_3"), v3("v3b_fc5_4")]),
+        ...block(1, [v3("v3b_fc5_1"), turnBoxJump, v3("v3b_fc5_3"), v3("v3b_fc5_4")]),
         ...block(2, [v3("v3b_fc3_1"), v3("v3b_fc3_2"), v3("v3b_fc3_3"), v3("v3b_fc3_4")]),
         ...block(3, [v3("v3c_fc3_1"), v3("v3c_fc3_2"), v3("v3c_fc3_3"), v3("v3a_fc3_4")], true),
         v3("v3a_ath2", { dose: "2x6/side" }),

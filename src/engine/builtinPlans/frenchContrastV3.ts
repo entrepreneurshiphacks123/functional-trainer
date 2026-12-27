@@ -996,7 +996,7 @@ export const frenchContrastV3: StaticPlan = {
           equipment: "Smith machine (bar locked)",
           description: "Shoulder mobility + strength",
           howTo:
-            "**Setup:** Lock the Smith bar high enough to hang from with your feet just touching the floor. Grab it with one hand and pack the shoulder by pulling it down away from the ear. Free hand off the bar.\n\n**Move:**\n1. Keep the supporting arm fixed and straight.\n2. Slowly rotate the body underneath it, opening the chest away from the bar.\n3. Pause, then rotate back the other way.\n4. Finish all reps, then switch arms.\n\n**Feel:** Shoulder stability and lat strength.\n\n**Regress:** keep more weight in your feet, or the other hand lightly on the bar. Progress by raising the bar until you fully hang.",
+            "**Setup:** Lock the Smith bar at about waist height. Lie back under it like an inverted row: knees bent, feet flat, one hand on the bar with a straight arm. Free hand on your chest.\n\n**Move:**\n1. Lift the hips so the body is one line from knees to shoulders. Keep the arm straight.\n2. Slowly let the free shoulder drop and roll the chest open, away from the bar arm.\n3. Pull the shoulder blade back and roll up past the start, chest toward the bar arm.\n4. Finish all reps, then switch arms.\n\n**Feel:** The shoulder blade glides around the ribs while the back of the shoulder holds you up.\n\n**Regress:** set the bar higher so you're more upright. Progress by lowering the bar or walking the feet out.",
         },
 
         {
@@ -1032,7 +1032,7 @@ export const frenchContrastV3: StaticPlan = {
           description: "Shoulder at the serve position",
           suggestedLoad: "5-10 lb",
           howTo:
-            "**Setup:** Stand side-on to the cable, set at elbow height in front of you. Raise the elbow to shoulder height with the elbow bent 90°, hand pointing forward.\n\n**Move:**\n1. Rotate the forearm back and up, 2 seconds.\n2. Hold 1 second.\n3. Lower slowly for 3-4 seconds.\n4. On the last rep of the last set, hold 20 seconds at mid-range, where it is hardest.\n5. Switch sides.\n\n**Feel:** The back of the shoulder. Don't let the elbow drop or the shoulder shrug.",
+            "**Setup:** Set the cable at shoulder height and face it. Step back until it is tight. Raise the elbow out to the side at shoulder height, bent 90°, hand pointing at the cable.\n\n**Move:**\n1. Rotate the forearm back and up, 2 seconds.\n2. Hold 1 second.\n3. Lower slowly for 3-4 seconds.\n4. On the last rep of the last set, hold 20 seconds at mid-range, where it is hardest.\n5. Switch sides.\n\n**Feel:** The back of the shoulder. Don't let the elbow drop or the shoulder shrug.",
         },
 
         // ── Cooldown ──
