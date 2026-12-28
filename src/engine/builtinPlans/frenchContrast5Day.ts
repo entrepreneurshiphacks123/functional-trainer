@@ -99,7 +99,31 @@ const calfHold: WorkoutItem = {
     "**Setup:** Fingertips on a wall, feet hip-width, both knees bent.\n\n**Move:**\n1. Lift both heels and keep the knees bent.\n2. Hold 30 seconds with your weight even across both feet.\n3. Lower the heels slowly.\n4. Rest a few breaths, then do it again.\n\n**Feel:** Low in the calf, close to the heel. Lift the heels less if the big toe complains, and stop if it hurts.",
 };
 
+const squatReach: WorkoutItem = {
+  id: "ig_sl_squat",
+  slot: "prep",
+  name: "Single-leg squat with reach",
+  dose: "5/side",
+  equipment: "12\" box + light med ball",
+  description: "Knee and hip control",
+  suggestedLoad: "6-8 lb ball",
+  howTo:
+    "**Setup:** Stand on a 12-inch box with one foot near the edge. Let the other foot hang off the side. Ball at your chest.\n\n**Move:**\n1. Sit the hips back and lower for 3 seconds. Press the ball straight out as you go.\n2. Tap the floor lightly with the free foot. Don't drop onto it.\n3. Drive through the standing foot and bring the ball back to your chest.\n4. Finish the side, then switch.\n\n**Feel:** The glute and thigh of the standing leg. The knee stays over the foot and doesn't cave in. On the left foot, skip the ball: keep the fingertips of one hand on a rack and reach with the other.",
+};
+
 // ── Core ──
+const singleLegLift: WorkoutItem = {
+  id: "ig_sl_lift",
+  slot: "core_activation",
+  name: "Single-leg hold + cable lift",
+  dose: "8/side",
+  equipment: "Cable + rope attachment",
+  description: "Hips still on one leg",
+  suggestedLoad: "10-15 lb",
+  howTo:
+    "**Setup:** Clip the rope attachment to the cable and set it low, at your side. Hold one end of the rope in each hand. Stand on the leg farther from the cable and lift the other knee to hip height.\n\n**Move:**\n1. Start with the hands low, near the cable.\n2. Pull the rope up and across your body until it's above the far shoulder.\n3. Pause 1 second without moving the hips.\n4. Lower slowly. Finish the side, then turn around.\n\n**Feel:** The glute of the standing leg and the abs keep you still while the arms and chest move. If you wobble, rest the toes of the lifted foot on the floor.",
+};
+
 const hangingKneeRaise: WorkoutItem = {
   id: "fc5_c_kneeraise",
   slot: "core_activation",
@@ -111,16 +135,16 @@ const hangingKneeRaise: WorkoutItem = {
     "**Setup:** Hang from a bar, or rest your forearms on a captain's chair. Shoulders pulled down.\n\n**Move:**\n1. Exhale and curl the knees toward your chest.\n2. Finish by tucking the pelvis under.\n3. Lower for 3 seconds until the legs are long.\n\n**Feel:** Lower abs, not just the hip flexors. If you swing, pause at the bottom before the next rep.",
 };
 
-const overheadCarry: WorkoutItem = {
-  id: "fc5_c_ohcarry",
+const overheadLunge: WorkoutItem = {
+  id: "ig_oh_lunge",
   slot: "core_activation",
-  name: "One-arm overhead carry",
-  dose: "20m/side",
-  equipment: "KB or DB",
-  description: "Core + shoulder stability",
-  suggestedLoad: "25-30 lb KB",
+  name: "Overhead hold + lunge (forward, then back)",
+  dose: "5/side",
+  equipment: "DB",
+  description: "One leg + shoulder stability",
+  suggestedLoad: "15-25 lb DB",
   howTo:
-    "**Setup:** Press a KB or DB overhead with one hand. Arm straight, biceps near the ear.\n\n**Move:**\n1. Pull the ribs down and stand tall.\n2. Walk 20 meters slowly.\n3. Switch hands and walk back.\n\n**Feel:** The side of the trunk and the back of the shoulder hold you steady. Go lighter if the low back arches.",
+    "**Setup:** Press one DB overhead. Arm straight, biceps near the ear. Clear space in front of you and behind you.\n\n**Move:**\n1. Plant one foot. It stays there the whole set.\n2. Lunge forward with the other leg.\n3. Push back to standing, then lunge back with that same leg.\n4. Stand up. That's 1 rep. Finish 5, then switch the leg and the arm.\n\n**Feel:** The hips work while the DB stays still over the shoulder. Keep the ribs down. Take shorter steps if the big toe complains.",
 };
 
 const suitcaseMarch: WorkoutItem = {
@@ -388,7 +412,7 @@ export const frenchContrast5Day: StaticPlan = {
         miniBandSideLunge,
         wallSitHold,
         v3("v3a_ca4"),
-        v3("v3a_ca2"),
+        singleLegLift,
         hangingKneeRaise,
         v3("v3a_ca7"),
         ...block(1, [v3("v3a_fc1_1"), v3("v3a_fc1_2"), v3("v3a_fc1_3"), v3("v3a_fc1_4")]),
@@ -409,7 +433,7 @@ export const frenchContrast5Day: StaticPlan = {
         v3("v3b_ca1"),
         windmillPress,
         v3("v3b_ca2"),
-        overheadCarry,
+        overheadLunge,
         ...block(1, [v3("v3b_fc1_1"), v3("v3b_fc1_2"), v3("v3b_fc1_3"), v3("v3b_fc1_4")]),
         ...block(2, [v3("v3b_fc2_1"), v3("v3b_fc2_2"), v3("v3b_fc2_3"), pullPress]),
         ...block(3, [v3("v3b_fc4_1"), v3("v3b_fc4_2"), bandRow, v3("v3b_fc4_4")], true),
@@ -425,7 +449,7 @@ export const frenchContrast5Day: StaticPlan = {
         v3("v3c_w1"),
         v3("v3c_w2"),
         v3("v3a_w3"),
-        goodMornings,
+        squatReach,
         v3("v3c_ca4"),
         v3("v3c_ca2"),
         v3("v3a_ca5"),

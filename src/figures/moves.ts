@@ -276,9 +276,22 @@ export const MOVES: Record<string, Figure> = {
     st("Back stays glued to the floor.", { y: 8, lean: -86, R: [32, 40, 6], L: [60, 12, 6], rk: [-1, 1, 0], lk: [-0.3, 1, 0], rh: [-44, 8, 0], lh: [0, 45, 0] }, 1700, 500),
   ]),
   v3b_ca2: pallof({ y: 33, L: [-31, 3, 7], R: [-31, 3, 7], lk: [0.6, -1, 0], rk: [0.6, -1, 0] }, "Both knees down, tall. Hands at the chest."),
-  fc5_c_ohcarry: fig(25, KB, [
-    st("Bell overhead, arm by the ear, ribs down.", { ...walkA, rh: [0, 46, 0] }, 800, 100),
-    st("Walk slowly. Arm stays straight.", { ...walkB, rh: [0, 46, 0] }, 800, 100),
+  // The next three are drawn from the saved video: instagram.com/p/DgTtVi6EiFe (slides 3, 5 and 1).
+  ig_oh_lunge: fig(10, DB, [
+    st("DB locked out overhead. Ribs down.", { rh: [0, 46, 0] }, 800, 500),
+    st("Lunge forward. The other foot stays planted.", { f: 31, y: 37, L: [62, 2, 6], R: [0, 6, 6], rk: [0.4, -1, 0], rh: [0, 46, 0] }, 1000, 500),
+    st("Push back to standing. DB stays over the shoulder.", { L: [10, 14, 6], rh: [0, 46, 0] }, 900, 200),
+    st("Same leg goes back into a lunge.", { f: -31, y: 37, L: [-62, 6, 6], lk: [0.4, -1, 0], rh: [0, 46, 0] }, 1000, 500),
+  ]),
+  ig_sl_lift: fig(48, [cable([-84, 14, 12])], [
+    st("Rope in both hands, side-on. Stand on the leg farther from the cable, other knee up.", { turn: 0, s: 5, y: 64, twist: -35, L: [0, 2, 9], R: [22, 32, 6], rk: [1, 1, 0], h: [22, -34, -9] }, 1200, 700),
+    st("Pull up and across to above the far shoulder. Hips stay still.", { turn: 0, s: 5, y: 64, twist: 35, L: [0, 2, 9], R: [22, 32, 6], rk: [1, 1, 0], h: [32, 26, -9] }, 1100, 1100),
+    st("Lower slowly. Stay on one leg.", { turn: 0, s: 5, y: 64, twist: -35, L: [0, 2, 9], R: [22, 32, 6], rk: [1, 1, 0], h: [22, -34, -9] }, 1700, 200),
+  ], { turn: "floor", anchor: "low, at your side" }),
+  ig_sl_squat: fig(38, [{ kind: "box", x: 2, w: 30, h: 22, d: 24 }, BALL], [
+    st("One foot on a 12-inch box, the other hangs off the side. Ball at the chest.", { y: 86, L: [0, 24, 5], R: [7, 25, 18], h: CHEST }, 900, 600),
+    st("Sit back slowly and press the ball out. Tap the floor, don't drop onto it.", { f: -17, y: 55, lean: 38, L: [0, 24, 5], R: [2, 3, 17], h: [44, -4, -8] }, 2200, 500),
+    st("Drive up through the standing foot.", { y: 86, L: [0, 24, 5], R: [7, 25, 18], h: CHEST }, 1000, 300),
   ]),
   v3b_fc1_1: fig(30, [{ kind: "pad", a: [-62, 28], b: [14, 28] }, BARBELL], [
     st("Shoulder blades back, feet planted, bar over the chest.", { f: 6, y: 36, lean: -88, L: [28, 2, 12], R: [28, 2, 12], lk: [1, 1, 0], rk: [1, 1, 0], h: [4, 45, 8] }, 900, 500),
