@@ -76,6 +76,13 @@ test("Y-T-W raises stay in the day 2 and day 4 warm-ups", () => {
   for (const k of ["2", "4"]) expect(day(k).some((i) => i.slot === "prep" && /Y-T-W/.test(i.name))).toBe(true);
 });
 
+test("single-leg control on days 1-3, and in day 3's Short session", () => {
+  expect(day("1").find((i) => i.id === "ig_sl_lift")?.slot).toBe("core_activation");
+  expect(day("2").find((i) => i.id === "ig_oh_lunge")?.slot).toBe("core_activation");
+  expect(get("3", "short").some((i) => i.id === "ig_sl_squat")).toBe(true);
+  expect(day("1").some((i) => /good mornings/i.test(i.name))).toBe(true);
+});
+
 test("windmill press one day, plain windmill the others", () => {
   const windmills = (k: string) => day(k).filter((i) => /windmill/i.test(i.name)).map((i) => i.name);
   expect(windmills("2")).toEqual(["Half-kneeling windmill press"]);
