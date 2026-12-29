@@ -7,6 +7,8 @@ import { startSession, setIndex, endSession, getIndex, onIndexChanged, startHear
 import type { HeartRateStatus } from "../native/bridge";
 import { sessionStartPayload, sessionTransition } from "../native/liveSnapshot";
 import StickFigure from "./StickFigure";
+import SolidFigure from "./SolidFigure";
+import { SOLID } from "../figures/solid";
 
 const slotLabel: Record<WorkoutItem["slot"], string> = {
   prep: "Warm-up",
@@ -887,7 +889,7 @@ function ExerciseDetails({
         {item.howTo && (
           <div style={{ display: "grid", gap: 4 }}>
             <div style={{ fontSize: 13, fontWeight: 900, opacity: 0.6, textTransform: "uppercase" }}>How To</div>
-            <StickFigure key={item.id} id={item.id} />
+            {SOLID[item.id] ? <SolidFigure key={item.id} id={item.id} /> : <StickFigure key={item.id} id={item.id} />}
             <div style={{ fontSize: 15, lineHeight: 1.6, fontWeight: 600, whiteSpace: "pre-wrap" }}>
               {item.howTo.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}
             </div>

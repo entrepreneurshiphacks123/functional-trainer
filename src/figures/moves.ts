@@ -4,7 +4,7 @@ import { add, cross, dot, facing, solve, unit, type Pose, type V3 } from "./rig"
 
 /** [forward, up, out to that side]. Hands are measured from their own shoulder, or pinned with `at`. */
 type Hand = V3 | { at: V3 };
-type Body = {
+export type Body = {
   /** Where the body stands, hip height, and the hips' shift forward and to the person's left. */
   x?: number; y?: number; f?: number; s?: number;
   /** Lean forward, lean to the left, facing (90 = screen right), and twist of chest and hips. */
@@ -19,7 +19,7 @@ type Body = {
 
 const HANG: V3 = [2, -45, 1];
 
-function spinAbout(v: V3, axis: V3, deg: number): V3 {
+export function spinAbout(v: V3, axis: V3, deg: number): V3 {
   const a = (deg * Math.PI) / 180;
   const c = Math.cos(a);
   return add(add([v[0] * c, v[1] * c, v[2] * c], cross(axis, v), Math.sin(a)), axis, dot(axis, v) * (1 - c));
@@ -68,13 +68,13 @@ function body(b: Body): Pose {
   return { ...pose, lh: hand(b.lh ?? b.h ?? HANG, j.ls), rh: hand(b.rh ?? b.h ?? HANG, j.rs) };
 }
 
-const st = (say: string, b: Body, move = 900, hold = 600, ball?: V3): Step => ({ say, pose: body(b), move, hold, ball });
-const fig = (spin: number, props: Prop[], steps: Step[], more: Partial<Figure> = {}): Figure => ({ spin, props, steps, ...more });
+export const st = (say: string, b: Body, move = 900, hold = 600, ball?: V3): Step => ({ say, pose: body(b), move, hold, ball });
+export const fig = (spin: number, props: Prop[], steps: Step[], more: Partial<Figure> = {}): Figure => ({ spin, props, steps, ...more });
 
 // ── Gear ──
 const KB: Prop[] = [{ kind: "kb", at: "rh" }];
 const DB: Prop[] = [{ kind: "db", at: "rh" }];
-const DBS: Prop[] = [{ kind: "db", at: "lh" }, { kind: "db", at: "rh" }];
+export const DBS: Prop[] = [{ kind: "db", at: "lh" }, { kind: "db", at: "rh" }];
 const BALL: Prop = { kind: "ball" };
 const BARBELL: Prop = { kind: "barbell", at: "hands" };
 const cable = (from: V3, to: "lh" | "rh" | "both" | "hip" | "lf" = "both"): Prop => ({ kind: "cable", from, to });
