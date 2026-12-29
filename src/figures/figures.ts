@@ -1,5 +1,6 @@
 import type { Pose, V3 } from "./rig";
 import { MOVES } from "./moves";
+import { SOLID } from "./solid";
 
 export type Prop =
   | { kind: "kb"; at: "lh" | "rh" | "both" }
@@ -100,6 +101,8 @@ const calfUp: Pose = { ...calfBase, hip: [-2, 60, 0], neck: [2, 106, 0], lf: [0,
 /** Keyed by exercise id. */
 export const FIGURES: Record<string, Figure> = {
   ...MOVES,
+  // Stick versions, for a device that can't draw the solid body.
+  ...Object.fromEntries(Object.entries(SOLID).map(([id, m]) => [id, m.fig])),
 
   // ── Already in the plan ──
   v3a_ca5: {

@@ -83,6 +83,14 @@ test("single-leg control on days 1-3, and in day 3's Short session", () => {
   expect(day("1").some((i) => /good mornings/i.test(i.name))).toBe(true);
 });
 
+test("hip rotation moves: roller airplanes on days 1 and 5, split squat rotations on day 3 keep the hold and the sled", () => {
+  for (const k of ["1", "5"]) expect(get(k, "short").some((i) => i.id === "ig_roller_airplane")).toBe(true);
+  expect(all.some((i) => i.id === "v3a_w2" || i.id === "v3c_ath5")).toBe(false);
+  const split = day("3").find((i) => i.id === "ig_split_rot");
+  expect(split?.slot).toBe("athletic");
+  expect(split?.dose).toMatch(/30s hold.*sled/);
+});
+
 test("windmill press one day, plain windmill the others", () => {
   const windmills = (k: string) => day(k).filter((i) => /windmill/i.test(i.name)).map((i) => i.name);
   expect(windmills("2")).toEqual(["Half-kneeling windmill press"]);

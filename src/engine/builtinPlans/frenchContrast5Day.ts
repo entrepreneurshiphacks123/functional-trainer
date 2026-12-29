@@ -33,6 +33,17 @@ function block(n: number, items: WorkoutItem[], optional?: boolean): WorkoutItem
 }
 
 // ── Warm-up ──
+const rollerAirplane: WorkoutItem = {
+  id: "ig_roller_airplane",
+  slot: "prep",
+  name: "World's greatest stretch + roller hip airplanes",
+  dose: "2 min (airplanes 4/side)",
+  equipment: "Foam roller, wall",
+  description: "Hips and T-spine",
+  howTo:
+    "**Stretch first, each side:**\n1. Step into a deep lunge. Put both hands on the floor inside the front foot.\n2. Drop the inside elbow toward the front instep and hold 2 seconds.\n3. Rotate the chest open toward the front knee and reach that arm to the ceiling.\n\n**Then the airplanes, 4 slow reps a side:** Follow the steps above, no weight. The standing foot and knee stay still. Don't let the roller drop.\n\n**Feel:** Deep in the hip of the standing leg.\n\n**No roller free?** Put your fingertips on the wall instead.",
+};
+
 const goodMornings: WorkoutItem = {
   id: "fc5_w_gm",
   slot: "prep",
@@ -193,6 +204,19 @@ const lungeBallTurn: WorkoutItem = {
   suggestedLoad: "10 lb",
   howTo:
     "**Setup:** Split stance, back heel up, ball at your chest.\n\n**Move:**\n1. Sink straight down onto the front leg.\n2. Turn the chest and the ball toward the front hip.\n3. Turn back to the middle.\n4. Stand up. Finish the side, then switch.\n\n**Feel:** The glute of the front leg. The front knee stays over the foot and the turn comes from the chest, not the arms.",
+};
+
+// ── Finisher ──
+const splitRotations: WorkoutItem = {
+  id: "ig_split_rot",
+  slot: "athletic",
+  name: "Split squat rotations, then hold (or backward sled drag)",
+  dose: "6/side + 30s hold, or 4x20m sled",
+  equipment: "DBs, or sled",
+  description: "Hip turn over a planted foot, then the knee tendon hold. Use the sled if it's free.",
+  suggestedLoad: "15 lb DBs, or sled at a load you can step smoothly",
+  howTo:
+    "**Option A: Split squat rotations, then hold**\n\nFollow the steps above, 6 reps a side. On the last rep, stay in the bottom for 30 seconds and breathe. Set the dumbbells down if you need to.\n\n**Feel:** The front hip turns while the front foot stays flat and still. In the hold, a deep stretch in the back hip and quad.\n\n**Left foot in back:** Keep most of your weight on the front leg.\n\n**Option B: Backward sled drag (if the sled is free)**\n\n**Setup:** Hold the sled straps or handles at arm's length, facing the sled. Sit back slightly, chest up.\n\n**Move:**\n1. Take small, quick steps backward, pushing through the front of each foot.\n2. Let your knees travel forward over your toes. That is the point.\n3. Drag 20m, rest about 45s, repeat 4 times.\n\n**Feel:** The front of the thighs burns and the knees feel warm, never painful.\n\n**Avoid:** Leaning way back and pulling with your arms, or taking long strides.",
 };
 
 // ── Contrast moves ──
@@ -407,7 +431,7 @@ export const frenchContrast5Day: StaticPlan = {
       title: "Hinge + Linear",
       items: [
         v3("v3a_w1"),
-        v3("v3a_w2"),
+        rollerAirplane,
         goodMornings,
         miniBandSideLunge,
         wallSitHold,
@@ -458,7 +482,7 @@ export const frenchContrast5Day: StaticPlan = {
         ...block(2, [v3("v3c_fc4_1"), v3("v3c_fc4_2"), v3("v3c_fc4_3"), v3("v3c_fc4_4")]),
         ...block(3, [curtsyLunge, v3("v3c_fc2_2"), v3("v3c_fc2_3"), v3("v3c_fc2_4")], true),
         v3("v3c_ath1b", { dose: "2x5/side" }),
-        v3("v3c_ath5"),
+        splitRotations,
         inclineWalk,
       ],
     },
@@ -488,7 +512,7 @@ export const frenchContrast5Day: StaticPlan = {
       title: "Single-Leg + First Step",
       items: [
         v3("v3b_w5"),
-        v3("v3a_w2"),
+        rollerAirplane,
         v3("v3a_w3"),
         miniBandSideSteps,
         calfHold,
